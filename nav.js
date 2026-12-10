@@ -26,4 +26,19 @@
     var note = document.getElementById("sent-note");
     if (note) note.hidden = false;
   }
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) return;
+
+  document.documentElement.classList.add("motion");
+  var bands = document.querySelectorAll("main .band + .band");
+  var watcher = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-in");
+      watcher.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+
+  bands.forEach(function (band) { watcher.observe(band); });
 })();
