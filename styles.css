@@ -1,14 +1,15 @@
 :root {
-  --ink: #1c1916;
-  --bone: #f3eee6;
-  --sand: #e6dfd2;
-  --paper: #f7f3ec;
-  --stone: #5a534a;
-  --mist: #c9c1b4;
-  --brass: #5c4c30;
-  --brass-deep: #3f321f;
-  --champagne: #c4ad78;
-  --line: #6e685e;
+  --forest: #07332c;
+  --ink: #10211c;
+  --bone: #e8e6df;
+  --sand: #cdd5c6;
+  --paper: #f7f5f0;
+  --stone: #485b46;
+  --mist: #cdd5c6;
+  --brass: #6b562c;
+  --brass-deep: #5c4a26;
+  --champagne: #d4bc84;
+  --line: #4e5c4c;
   --max: 1120px;
   color-scheme: light;
 }
@@ -111,7 +112,7 @@ img { max-width: 100%; height: auto; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--ink);
+  background: var(--forest);
 }
 
 .nav {
@@ -305,7 +306,7 @@ body:has(#site-nav.is-open) .book-bar { display: none; }
 .band { padding: 5.25rem 0; }
 .hero { padding-top: 2.5rem; padding-bottom: 5rem; }
 
-.band-ink { background: var(--ink); color: var(--bone); }
+.band-ink { background: var(--forest); color: var(--bone); }
 .band-bone { background: var(--bone); color: var(--ink); }
 .band-sand { background: var(--sand); color: var(--ink); }
 
@@ -546,7 +547,7 @@ blockquote {
 }
 
 .site-footer {
-  background: var(--ink);
+  background: var(--forest);
   color: var(--mist);
   padding: 3.5rem 0 2.75rem;
 }
