@@ -6,9 +6,9 @@
   --paper: #f7f5f0;
   --stone: #485b46;
   --mist: #cdd5c6;
-  --brass: #6b562c;
-  --brass-deep: #5c4a26;
-  --champagne: #d4bc84;
+  --brass: #764a15;
+  --brass-deep: #c6a45a;
+  --champagne: #d4b26a;
   --line: #4e5c4c;
   --max: 1120px;
   color-scheme: light;
@@ -241,8 +241,8 @@ img { max-width: 100%; height: auto; }
   justify-content: center;
   min-height: 48px;
   padding: 0.85rem 1.3rem;
-  background: var(--brass);
-  color: var(--bone);
+  background: var(--champagne);
+  color: var(--forest);
   border: 0;
   border-radius: 0;
   font-family: Manrope, "Avenir Next", sans-serif;
@@ -258,7 +258,7 @@ img { max-width: 100%; height: auto; }
 
 .btn:hover {
   background: var(--brass-deep);
-  color: var(--bone);
+  color: var(--forest);
 }
 
 .quiet {
@@ -278,9 +278,8 @@ img { max-width: 100%; height: auto; }
   right: 0;
   bottom: 0;
   z-index: 40;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
+  display: flex;
+  justify-content: center;
   padding: 0.55rem 0.85rem calc(0.55rem + env(safe-area-inset-bottom));
   background: var(--bone);
   border-top: 1px solid var(--line);
@@ -306,7 +305,19 @@ body:has(#site-nav.is-open) .book-bar { display: none; }
 .band { padding: 5.25rem 0; }
 .hero { padding-top: 2.5rem; padding-bottom: 5rem; }
 
-.band-ink { background: var(--forest); color: var(--bone); }
+.band-ink {
+  background: var(--forest);
+  color: var(--bone);
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.band-ink .lead {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.65;
+}
 .band-bone { background: var(--bone); color: var(--ink); }
 .band-sand { background: var(--sand); color: var(--ink); }
 
@@ -409,26 +420,31 @@ body:has(#site-nav.is-open) .book-bar { display: none; }
 
 .path-note { margin-top: 2.5rem; }
 
+.step-split {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
 .steps {
   list-style: none;
-  margin: 2.75rem 0 0;
+  margin: 0;
   padding: 0;
-  max-width: 52rem;
 }
 
 .steps li {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.35rem 1.5rem;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  column-gap: 0.5rem;
   align-items: baseline;
-  padding: 1.35rem 0;
+  padding: 1.15rem 0;
 }
 
 .num {
-  font-size: clamp(3rem, 6vw, 4.75rem);
+  font-size: clamp(2.8rem, 5vw, 4.25rem);
   line-height: 0.8;
   color: var(--brass);
-  font-variant-numeric: lining-nums;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .band-ink .num { color: var(--champagne); }
@@ -572,7 +588,60 @@ blockquote {
 
 .footer-copy { margin-top: 1.5rem; font-size: 0.95rem; }
 
-::selection { background: var(--brass); color: var(--bone); }
+.proof { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+
+.proof-list {
+  list-style: none;
+  display: grid;
+  gap: 2rem 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.proof-num {
+  display: block;
+  font-family: "Cormorant Garamond", Palatino, Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2.8rem, 4vw, 3.75rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--champagne);
+}
+
+.proof-label {
+  display: block;
+  margin-top: 0.45rem;
+  max-width: 14rem;
+  color: var(--mist);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.proof-note {
+  margin-top: 2rem;
+  max-width: 46rem;
+  color: var(--mist);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.hero { position: relative; overflow: hidden; }
+
+.hero-cutout { margin: 1.75rem auto 0; width: min(92%, 420px); }
+
+.hero-cutout img {
+  display: block;
+  width: 100%;
+  height: 18rem;
+  object-fit: cover;
+  object-position: center 10%;
+  margin-bottom: -1rem;
+}
+
+::selection { background: var(--champagne); color: var(--forest); }
 
 @media (max-width: 640px) {
   .ctas { flex-direction: column; align-items: stretch; }
@@ -596,6 +665,23 @@ blockquote {
     gap: 4.5rem;
     align-items: center;
   }
+  .step-split { grid-template-columns: minmax(16rem, 0.78fr) minmax(0, 1.22fr); gap: 4rem; }
+  .hero { padding-bottom: 0; }
+  .hero .split { align-items: stretch; min-height: 40rem; }
+  .hero-cutout {
+    width: 100%;
+    height: auto;
+    min-height: 40rem;
+    margin: 0;
+  }
+  .hero-cutout img {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+    object-position: center 8%;
+  }
+  .proof-list { grid-template-columns: repeat(4, 1fr); }
   .grid-2 { grid-template-columns: 1fr 1fr; gap: 4rem 5rem; }
   .grid-3 { grid-template-columns: repeat(3, 1fr); gap: 2.5rem 3rem; }
 }
