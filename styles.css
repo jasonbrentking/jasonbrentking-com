@@ -826,7 +826,8 @@ html.motion main .band + .band.is-in {
 }
 
 html.motion #main .doors-stage,
-html.motion #main .argos-method {
+html.motion #main .argos-method,
+html.motion #main .argos-method + .band {
   opacity: 1;
   transform: none;
   transition: none;
@@ -844,6 +845,17 @@ html.motion #main .argos-method {
     background: linear-gradient(160deg, rgba(28, 36, 32, 0.72), rgba(10, 12, 10, 0.58));
     -webkit-backdrop-filter: blur(18px) saturate(1.15);
     backdrop-filter: blur(18px) saturate(1.15);
+  }
+}
+
+.home .header-glass {
+  background: var(--moss);
+}
+@supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+  .home .header-glass {
+    background: rgba(28, 36, 32, 0.94);
+    -webkit-backdrop-filter: blur(16px) saturate(1.05);
+    backdrop-filter: blur(16px) saturate(1.05);
   }
 }
 
@@ -1137,10 +1149,14 @@ html.motion #main .argos-method {
   padding: 5.25rem 0;
 }
 .home .argos-fan { --spot: 50%; }
+.home .argos-fan,
+.home .argos-fan-stage {
+  background: var(--carbon);
+}
 .home .argos-fan-stage {
   position: relative;
   color: var(--ivory);
-  padding: 5.6rem 0 1.5rem;
+  padding: 5.4rem 0 0.85rem;
 }
 .home .argos-fan .pool {
   top: 34%;
@@ -1235,7 +1251,7 @@ html.motion #main .argos-method {
   align-items: flex-end;
   justify-content: space-between;
   gap: 1rem;
-  margin: 1.25rem 1.1rem 0;
+  margin: 0.85rem 1.1rem 0;
 }
 .home .argos-fan .ticks { position: static; transform: none; }
 
@@ -1243,11 +1259,18 @@ html.motion #main .argos-method {
   .home .argos-cards {
     display: flex;
     gap: 0.85rem;
-    margin-top: 1.5rem;
+    margin-top: 1.15rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: 1.1rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     -webkit-overflow-scrolling: touch;
+  }
+  .home .argos-cards::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
   }
   .home .spoke {
     flex: 0 0 78vw;
@@ -1256,8 +1279,7 @@ html.motion #main .argos-method {
     max-width: 78vw;
     scroll-snap-align: start;
   }
-  .home .spoke .fan-card { width: 100%; transform: rotate(2.5deg); }
-  .home .spoke:nth-child(even) .fan-card { transform: rotate(-2deg); }
+  .home .spoke .fan-card { width: 100%; transform: none; }
   .home .fan-card {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;

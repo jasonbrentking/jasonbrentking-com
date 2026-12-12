@@ -1,6 +1,44 @@
 (function () {
   if (!document.body.classList.contains("home")) return;
 
+  (function tuneMobileTrack() {
+    var track = document.querySelector(".argos-cards");
+    if (!track) return;
+    var cards = track.querySelectorAll(".fan-card");
+    var label = document.querySelector(".argos-fan [data-chap]");
+    var ticks = document.querySelectorAll(".argos-fan .ticks i");
+    var mq = window.matchMedia("(max-width: 1023px) and (prefers-reduced-motion: no-preference)");
+
+    function update() {
+      if (!mq.matches) {
+        cards.forEach(function (card) { card.style.transform = ""; });
+        return;
+      }
+      var edge = track.getBoundingClientRect().left + 18;
+      var best = 0;
+      var bestDist = Infinity;
+      cards.forEach(function (card, i) {
+        var dist = Math.abs(card.getBoundingClientRect().left - edge);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = i;
+        }
+      });
+      cards.forEach(function (card, i) {
+        var tilt = i === best ? 0 : (i < best ? -2 : 2);
+        card.style.transform = "rotate(" + tilt + "deg)";
+      });
+      if (label) label.textContent = String(best + 1).padStart(2, "0");
+      ticks.forEach(function (tick, n) {
+        tick.classList.toggle("is-on", n === best);
+      });
+    }
+
+    track.addEventListener("scroll", update, { passive: true });
+    if (mq.addEventListener) mq.addEventListener("change", update);
+    update();
+  })();
+
   var query = "(min-width: 860px) and (prefers-reduced-motion: no-preference)";
   var media = window.matchMedia(query);
 
@@ -87,10 +125,13 @@
       spokes.forEach(function (spoke, i) {
         var theta = i * spacing + phi;
         spoke.style.transform = "rotate(" + theta + "deg)";
-        var d = Math.min(1, Math.abs(theta) / spacing);
+        var abs = Math.abs(theta);
+        var d = Math.min(1, abs / spacing);
         var card = spoke.querySelector(".fan-card");
+        var opacity = abs <= 30 ? 1 - (abs / 30) * 0.22 : Math.max(0, 0.78 * (1 - (abs - 30) / 15));
         card.style.setProperty("--d", d.toFixed(3));
-        card.style.opacity = (1 - d * 0.22).toFixed(3);
+        card.style.opacity = opacity.toFixed(3);
+        card.style.pointerEvents = abs > 45 ? "none" : "";
         card.style.borderColor = "rgba(212,178,106," + (0.62 - d * 0.32).toFixed(3) + ")";
         var r1 = Math.round(34 + (28 - 34) * d);
         var g1 = Math.round(44 + (36 - 44) * d);
