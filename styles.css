@@ -1073,11 +1073,9 @@ html.motion #main .argos-method + .band {
 }
 
 .home .doors-stage {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  display: block;
   min-height: 0;
-  padding: 6.5rem 1rem 2.5rem;
+  padding: 5.25rem 1rem;
 }
 .home .door-grid {
   position: relative;
@@ -1089,10 +1087,11 @@ html.motion #main .argos-method + .band {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  min-height: 16rem;
-  padding: 2.5rem 1.5rem;
-  border-radius: 18px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 0;
+  padding: 2rem 1.5rem;
+  border-radius: 0;
   color: var(--ivory);
   text-decoration: none;
 }
@@ -1107,6 +1106,7 @@ html.motion #main .argos-method + .band {
 }
 .home .door-panel p {
   margin: 0 0 1.25rem;
+  min-height: 4.2rem;
   color: var(--mist);
   font-family: Manrope, "Avenir Next", "Segoe UI", sans-serif;
   font-size: 1rem;
@@ -1149,19 +1149,22 @@ html.motion #main .argos-method + .band {
 .home .pillar-grid li {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
+  align-items: stretch;
   gap: 0.75rem;
   aspect-ratio: 1;
-  padding: 1.25rem;
+  padding: 1.5rem;
   background: var(--paper);
   border-radius: 0;
   border-top: 2px solid var(--champagne);
 }
 .home .pillar-grid h3 {
   margin: 0;
+  min-height: calc(1.05em * 2);
   color: var(--ink);
-  font-size: clamp(1.55rem, 2vw, 1.85rem);
+  font-size: clamp(1.5rem, 1.7vw, 1.75rem);
   line-height: 1.05;
+  text-wrap: balance;
 }
 .home .pillar-grid p {
   margin: 0;
@@ -1496,10 +1499,8 @@ html.motion .home .pillar-grid li:nth-child(5).is-in { transition-delay: 400ms; 
   .home .stat-row .proof-label { font-size: 0.68rem; letter-spacing: 0.14em; margin-top: 0.4rem; }
 
   .home .doors-stage {
-    min-height: 100vh;
-    min-height: 100dvh;
-    justify-content: center;
-    padding: 7rem 3.5rem 5.5rem;
+    min-height: 0;
+    padding: 8.5rem 3.5rem;
   }
   .home .door-grid {
     width: min(76rem, 100%);
@@ -1509,10 +1510,10 @@ html.motion .home .pillar-grid li:nth-child(5).is-in { transition-delay: 400ms; 
   }
   .home .door-panel {
     min-width: 0;
-    min-height: 24rem;
-    justify-content: center;
-    padding: 2.5rem 1.5rem;
-    border-radius: 26px;
+    min-height: 0;
+    justify-content: flex-start;
+    padding: 2rem 1.5rem;
+    border-radius: 0;
   }
   .home .door-panel h2 {
     font-size: clamp(2.6rem, calc(8.1vw - 1.5rem), 4.75rem);
