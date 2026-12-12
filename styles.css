@@ -1429,13 +1429,18 @@ html.motion .home .pillar-grid li:nth-child(5).is-in { transition-delay: 400ms; 
     position: absolute;
     z-index: 4;
     left: max(2.25rem, 3.5vw);
-    top: 14%;
+    top: max(7.5rem, 16%);
+    bottom: 9.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
     width: min(46rem, 48vw);
     text-align: left;
   }
   .home .hero h1 { font-size: clamp(2.75rem, 5.78vw, 5.2rem); }
-  .home .hero .btn { margin-top: 1.75rem; }
-  .home .hero-aside { margin-top: 1.35rem; max-width: none; }
+  .home .hero .btn { margin-top: 2rem; }
+  .home .hero-aside { margin-top: 1.5rem; max-width: none; }
   .home .hero .lead {
     max-width: min(36rem, 42vw);
     font-size: clamp(1.15rem, 1.46vw, 1.3125rem);
