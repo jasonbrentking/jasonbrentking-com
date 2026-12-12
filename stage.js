@@ -113,7 +113,7 @@
       w = w - (w % 8);
       var h = 408;
       var radius = Math.round(w * 2.9);
-      var center = Math.round(window.innerHeight * 0.47) + 72;
+      var center = Math.round(window.innerHeight * 0.47) + 136;
       var pivot = center + radius;
       stage.style.setProperty("--card-w", w + "px");
       stage.style.setProperty("--card-h", h + "px");
