@@ -1188,11 +1188,13 @@ html.motion #main .argos-method + .band {
   position: relative;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   min-height: 22rem;
-  padding: 1.7rem 1.5rem 1.5rem;
+  padding: 28px;
   border-radius: 5px;
   overflow: hidden;
   color: var(--ivory);
+  text-align: left;
   background: rgba(20, 26, 23, 0.94);
   border: 1px solid rgba(212, 178, 106, 0.34);
   box-shadow: inset 0 1px 0 rgba(232, 230, 223, 0.12), 0 30px 60px rgba(0, 0, 0, 0.45);
@@ -1213,42 +1215,75 @@ html.motion #main .argos-method + .band {
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(212, 178, 106, 0.75), transparent);
 }
-.home .fan-word {
+.home .fan-mark {
   position: relative;
-  display: block;
-  white-space: nowrap;
-  font-family: "Cormorant Garamond", Palatino, Georgia, serif;
-  font-weight: 500;
-  font-size: clamp(1.65rem, 4.6vw, 2.15rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--ivory);
+  display: flex;
+  align-items: flex-end;
+  flex: 0 0 80px;
+  gap: 16px;
+  height: 80px;
+  min-height: 0;
+  margin: 0;
 }
 .home .fan-initial {
+  font-family: "Cormorant Garamond", Palatino, Georgia, serif;
+  font-weight: 500;
+  font-size: 96px;
+  line-height: 0.8;
   color: var(--champagne);
-  font-size: 1.42em;
+  margin-left: -0.05em;
+}
+.home .fan-label {
+  margin: 0 0 6px -0.24em;
+  padding: 0;
+  font-family: Manrope, "Avenir Next", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(212, 178, 106, 0.8);
+  white-space: nowrap;
 }
 .home .fan-rule {
   position: relative;
   display: block;
-  width: 3.5rem;
+  width: 56px;
   height: 1px;
-  margin: 1.1rem 0 0.8rem;
+  margin: 16px 0 0;
   background: var(--champagne);
 }
+.home .fan-copy { margin-top: 32px; }
 .home .fan-card h3 {
   position: relative;
-  margin-top: auto;
+  margin: 0;
+  max-width: 16ch;
+  min-height: calc(30px * 1.1);
   color: var(--ivory);
-  font-size: clamp(1.7rem, 5vw, 2.15rem);
-  line-height: 1.05;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.1;
+  text-wrap: balance;
+  text-wrap: pretty;
 }
 .home .fan-card p {
   position: relative;
-  margin-top: 0.75rem;
+  margin: 16px 0 0;
+  max-width: 36ch;
+  min-height: calc(16px * 1.55 * 4);
   color: var(--mist);
-  font-size: 1rem;
+  font-size: 16px;
   line-height: 1.55;
+}
+
+@media (min-width: 1024px) {
+  .home .fan-card { padding: 40px; }
+  .home .fan-mark { height: 104px; flex-basis: 104px; }
+  .home .fan-initial { font-size: 128px; }
+  .home .fan-card h3 {
+    font-size: 36px;
+    min-height: calc(36px * 1.1);
+  }
 }
 .home .argos-fan .chapter-progress {
   position: relative;
@@ -1488,11 +1523,7 @@ html.fan-motion .home .fan-card {
   }
 }
 html.fan-motion .home .fan-card::after { opacity: calc(1 - var(--d, 0) * 0.8); }
-html.fan-motion .home .fan-word {
-  font-size: 1.7rem;
-}
-html.fan-motion .home .fan-rule { margin: 1.4rem 0 0; }
-html.fan-motion .home .fan-card h3 { font-size: 2.5rem; }
+html.fan-motion .home .fan-card { padding: 40px; }
 html.fan-motion .home .argos-fan .chapter-progress {
   position: absolute;
   left: 0;
@@ -1507,7 +1538,10 @@ html.fan-motion .home .argos-fan .chap {
   left: max(2.5rem, 5vw);
   bottom: 0;
 }
-html.fan-motion .home .argos-fan .chap b { font-size: 2.5rem; }
+html.fan-motion .home .argos-fan .chap b {
+  font-size: 40px;
+  line-height: 0.8;
+}
 html.fan-motion .home .argos-fan .ticks {
   position: absolute;
   left: 50%;

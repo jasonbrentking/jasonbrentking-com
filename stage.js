@@ -109,10 +109,12 @@
     document.documentElement.classList.add("fan-motion");
 
     function measure() {
-      var w = Math.round(Math.min(320, Math.max(260, window.innerWidth * 0.21)));
-      var h = Math.round(w * (400 / 300));
+      var w = Math.round(Math.min(376, Math.max(360, window.innerWidth * 0.25)));
+      w = w - (w % 8);
+      var h = 408;
       var radius = Math.round(w * 2.9);
-      var pivot = Math.round(window.innerHeight * 1.48);
+      var center = Math.round(window.innerHeight * 0.47);
+      var pivot = center + radius;
       stage.style.setProperty("--card-w", w + "px");
       stage.style.setProperty("--card-h", h + "px");
       stage.style.setProperty("--radius", radius + "px");
