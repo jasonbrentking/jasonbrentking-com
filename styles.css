@@ -1130,14 +1130,139 @@ html.motion #main .argos-method {
   margin-top: 0.5rem;
 }
 
-.home .argos-method { padding-top: 0; padding-bottom: 0; }
-.home .argos-layout {
-  display: grid;
-  gap: 2.5rem;
-  padding-top: 5.25rem;
-  padding-bottom: 5.25rem;
+.home .argos-method { padding: 0; background: var(--carbon); }
+.home .argos-intro {
+  background: var(--bone);
+  color: var(--ink);
+  padding: 5.25rem 0;
 }
-.home .argos-chapters .chapter-progress { display: none; }
+.home .argos-fan { --spot: 50%; }
+.home .argos-fan-stage {
+  position: relative;
+  color: var(--ivory);
+  padding: 5.6rem 0 1.5rem;
+}
+.home .argos-fan .pool {
+  top: 34%;
+  bottom: auto;
+  height: 28rem;
+}
+.home .argos-fan-head {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  padding: 0 1.25rem;
+}
+.home .argos-fan-head .eyebrow { color: var(--champagne); }
+.home .fan-title {
+  margin: 0.35rem 0 0;
+  font-family: "Cormorant Garamond", Palatino, Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--ivory);
+}
+.home .argos-cards {
+  list-style: none;
+  margin: 1.4rem 0 0;
+  padding: 0 1.1rem 0.4rem;
+}
+.home .fan-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 22rem;
+  padding: 1.7rem 1.5rem 1.5rem;
+  border-radius: 5px;
+  overflow: hidden;
+  color: var(--ivory);
+  background: rgba(20, 26, 23, 0.94);
+  border: 1px solid rgba(212, 178, 106, 0.34);
+  box-shadow: inset 0 1px 0 rgba(232, 230, 223, 0.12), 0 30px 60px rgba(0, 0, 0, 0.45);
+}
+.home .fan-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(118deg, rgba(232, 230, 223, 0.1) 0%, rgba(232, 230, 223, 0.02) 22%, transparent 40%, transparent 72%, rgba(212, 178, 106, 0.07) 100%);
+}
+.home .fan-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 178, 106, 0.75), transparent);
+}
+.home .fan-num {
+  position: relative;
+  font-family: "Cormorant Garamond", Palatino, Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(3.4rem, 12vw, 4.4rem);
+  line-height: 0.9;
+  color: var(--champagne);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.home .fan-rule {
+  position: relative;
+  display: block;
+  width: 3.5rem;
+  height: 1px;
+  margin: 1.1rem 0 0.8rem;
+  background: var(--champagne);
+}
+.home .fan-card h3 {
+  position: relative;
+  margin-top: auto;
+  color: var(--ivory);
+  font-size: clamp(1.7rem, 5vw, 2.15rem);
+  line-height: 1.05;
+}
+.home .fan-card p {
+  position: relative;
+  margin-top: 0.75rem;
+  color: var(--mist);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.home .argos-fan .chapter-progress {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1.25rem 1.1rem 0;
+}
+.home .argos-fan .ticks { position: static; transform: none; }
+
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .home .argos-cards {
+    display: flex;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.1rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  .home .spoke {
+    flex: 0 0 78vw;
+    width: 78vw;
+    min-width: 0;
+    max-width: 78vw;
+    scroll-snap-align: start;
+  }
+  .home .spoke .fan-card { width: 100%; transform: rotate(2.5deg); }
+  .home .spoke:nth-child(even) .fan-card { transform: rotate(-2deg); }
+  .home .fan-card {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
 
 @media (max-width: 859px) {
   .home .hero-top { display: contents; }
@@ -1285,74 +1410,104 @@ html.motion #main .argos-method {
     margin: 0;
   }
 
-  .home .argos-layout {
-    grid-template-columns: minmax(16rem, 0.78fr) minmax(0, 1.22fr);
-    gap: 4rem;
-    align-items: start;
-    padding-top: 8.5rem;
-    padding-bottom: 8.5rem;
-  }
+  .home .argos-intro { padding: 7rem 0 5.5rem; }
 }
 
-@media (min-width: 860px) {
-  html.stage-motion .home .argos-layout {
-    display: block;
-    width: 100%;
-    max-width: none;
-    padding-top: 0;
-    padding-bottom: 0;
+html.fan-motion .home .argos-fan-stage {
+  height: 100vh;
+  height: 100dvh;
+  padding: 0;
+  overflow: hidden;
+}
+html.fan-motion .home .argos-fan-head {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  top: 6.4rem;
+}
+html.fan-motion .home .fan-title { font-size: clamp(2.6rem, 3.6vw, 3.4rem); }
+html.fan-motion .home .argos-wheel {
+  position: absolute;
+  left: 50%;
+  width: 0;
+  height: 0;
+  z-index: 3;
+}
+html.fan-motion .home .spoke {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+html.fan-motion .home .fan-card {
+  position: absolute;
+  left: calc(var(--card-w) / -2);
+  top: calc((var(--radius) + var(--card-h) / 2) * -1);
+  width: var(--card-w);
+  height: var(--card-h);
+  min-height: 0;
+  padding: 2rem 2rem 1.8rem;
+  background: linear-gradient(155deg, rgba(28, 36, 32, 0.66), rgba(10, 12, 10, 0.56));
+  border-color: rgba(212, 178, 106, 0.3);
+}
+@supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+  html.fan-motion .home .fan-card {
+    -webkit-backdrop-filter: blur(18px) saturate(1.1);
+    backdrop-filter: blur(18px) saturate(1.1);
   }
-  html.stage-motion .home .argos-intro {
-    width: min(var(--max), calc(100% - 4.5rem));
+}
+html.fan-motion .home .fan-card::after { opacity: calc(1 - var(--d, 0) * 0.8); }
+html.fan-motion .home .fan-num {
+  font-size: 5.25rem;
+  opacity: calc(1 - var(--d, 0) * 0.35);
+}
+html.fan-motion .home .fan-rule { margin: 1.4rem 0 0; }
+html.fan-motion .home .fan-card h3 { font-size: 2.5rem; }
+html.fan-motion .home .argos-fan .chapter-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1.7rem;
+  height: 3.2rem;
+  margin: 0;
+  pointer-events: none;
+}
+html.fan-motion .home .argos-fan .chap {
+  position: absolute;
+  left: max(2.5rem, 5vw);
+  bottom: 0;
+}
+html.fan-motion .home .argos-fan .chap b { font-size: 2.5rem; }
+html.fan-motion .home .argos-fan .ticks {
+  position: absolute;
+  left: 50%;
+  bottom: 0.55rem;
+  transform: translateX(-50%);
+  gap: 0.5rem;
+}
+html.fan-motion .home .argos-fan .ticks i { width: 2.25rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .home .argos-cards {
+    display: grid;
+    gap: 1rem;
+    overflow: visible;
+    scroll-snap-type: none;
+    max-width: 28rem;
     margin-inline: auto;
-    padding-top: 7rem;
-    padding-bottom: 4.5rem;
   }
-  html.stage-motion .home .argos-chapters {
-    min-height: 100vh;
-    min-height: 100dvh;
-    background: var(--carbon);
-    color: var(--ivory);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 6.5rem 10vw 6rem;
-    position: relative;
+  .home .spoke { flex: none; }
+  .home .spoke .fan-card,
+  .home .spoke:nth-child(even) .fan-card {
+    transform: none;
+    opacity: 1;
   }
-  html.stage-motion .home .argos-chapters .steps li {
-    display: none;
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    padding: 0;
-    max-width: 40rem;
-  }
-  html.stage-motion .home .argos-chapters .steps li.is-on { display: block; }
-  html.stage-motion .home .argos-chapters .num {
-    display: block;
-    margin-bottom: 0.8rem;
-    font-size: clamp(4.5rem, 8vw, 6.5rem);
-    color: var(--champagne);
-  }
-  html.stage-motion .home .argos-chapters h3 {
-    margin-bottom: 0.7rem;
-    color: var(--ivory);
-    font-size: clamp(2.4rem, 4vw, 3.5rem);
-  }
-  html.stage-motion .home .argos-chapters .steps p {
-    margin-top: 0;
-    color: var(--mist);
-    font-size: 1.25rem;
-    max-width: 36rem;
-  }
-  html.stage-motion .home .argos-chapters .chapter-progress {
-    position: absolute;
-    left: 10vw;
-    right: 10vw;
-    bottom: 2.2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
+  .home .fan-card {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 

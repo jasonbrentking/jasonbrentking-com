@@ -53,41 +53,103 @@
       });
     }
 
-    var chapters = document.querySelector(".argos-chapters");
-    if (chapters) {
-      var steps = gsap.utils.toArray(chapters.querySelectorAll(".steps li"));
-      var label = chapters.querySelector("[data-chap]");
-      var ticks = chapters.querySelectorAll(".ticks i");
-      var current = 0;
+    return function () {
+      document.documentElement.classList.remove("stage-motion");
+    };
+  });
 
-      function show(index) {
-        steps.forEach(function (step, n) {
-          step.classList.toggle("is-on", n === index);
-        });
-        ticks.forEach(function (tick, n) {
-          tick.classList.toggle("is-on", n === index);
-        });
-        if (label) label.textContent = String(index + 1).padStart(2, "0");
-      }
+  mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", function () {
+    var stage = document.querySelector(".argos-fan-stage");
+    var wheel = document.querySelector(".argos-wheel");
+    if (!stage || !wheel) return;
+    var spokes = gsap.utils.toArray(stage.querySelectorAll(".spoke"));
+    var label = stage.querySelector("[data-chap]");
+    var ticks = stage.querySelectorAll(".ticks i");
+    var spacing = 30;
+    var turn = 120;
 
-      show(0);
-      ScrollTrigger.create({
-        trigger: chapters,
-        start: "top top",
-        end: function () { return "+=" + window.innerHeight * Math.max(steps.length - 1, 1); },
-        pin: true,
-        anticipatePin: 1,
-        onUpdate: function (self) {
-          var index = Math.round(self.progress * (steps.length - 1));
-          if (index === current) return;
-          current = index;
-          show(index);
+    document.documentElement.classList.add("fan-motion");
+
+    function measure() {
+      var w = Math.round(Math.min(320, Math.max(260, window.innerWidth * 0.21)));
+      var h = Math.round(w * (400 / 300));
+      var radius = Math.round(w * 2.9);
+      var pivot = Math.round(window.innerHeight * 1.48);
+      stage.style.setProperty("--card-w", w + "px");
+      stage.style.setProperty("--card-h", h + "px");
+      stage.style.setProperty("--radius", radius + "px");
+      wheel.style.top = pivot + "px";
+    }
+
+    function layout(phi) {
+      var active = 0;
+      var nearest = Infinity;
+      spokes.forEach(function (spoke, i) {
+        var theta = i * spacing + phi;
+        spoke.style.transform = "rotate(" + theta + "deg)";
+        var d = Math.min(1, Math.abs(theta) / spacing);
+        var card = spoke.querySelector(".fan-card");
+        card.style.setProperty("--d", d.toFixed(3));
+        card.style.opacity = (1 - d * 0.22).toFixed(3);
+        card.style.borderColor = "rgba(212,178,106," + (0.62 - d * 0.32).toFixed(3) + ")";
+        var r1 = Math.round(34 + (28 - 34) * d);
+        var g1 = Math.round(44 + (36 - 44) * d);
+        var b1 = Math.round(38 + (32 - 38) * d);
+        var r2 = Math.round(12 + (10 - 12) * d);
+        var g2 = Math.round(15 + (12 - 15) * d);
+        var b2 = Math.round(12 + (10 - 12) * d);
+        card.style.background = "linear-gradient(155deg, rgba(" + r1 + "," + g1 + "," + b1 + "," + (0.72 - d * 0.06).toFixed(3) + "), rgba(" + r2 + "," + g2 + "," + b2 + "," + (0.62 - d * 0.06).toFixed(3) + "))";
+        var body = card.querySelector("p");
+        if (body) body.style.color = d < 0.45 ? "#9AA39C" : "#AEB5AF";
+        if (Math.abs(theta) < nearest) {
+          nearest = Math.abs(theta);
+          active = i;
         }
+      });
+      if (label) label.textContent = String(active + 1).padStart(2, "0");
+      ticks.forEach(function (tick, n) {
+        tick.classList.toggle("is-on", n === active);
       });
     }
 
+    measure();
+    layout(0);
+
+    spokes.forEach(function (spoke, i) {
+      var card = spoke.querySelector(".fan-card");
+      card.addEventListener("focus", function () {
+        var st = ScrollTrigger.getById("argos-fan");
+        if (!st) return;
+        var y = st.start + (st.end - st.start) * (i / (spokes.length - 1));
+        window.scrollTo(0, y);
+      });
+    });
+
+    function onRefresh() { measure(); }
+
+    ScrollTrigger.addEventListener("refreshInit", onRefresh);
+    ScrollTrigger.create({
+      id: "argos-fan",
+      trigger: stage,
+      start: "top top",
+      end: function () { return "+=" + Math.round(window.innerHeight * 0.6 * (spokes.length - 1)); },
+      pin: true,
+      scrub: 0.6,
+      anticipatePin: 1,
+      snap: {
+        snapTo: 1 / (spokes.length - 1),
+        duration: 0.35,
+        delay: 0.1,
+        ease: "power1.inOut"
+      },
+      onUpdate: function (self) {
+        layout(-self.progress * turn);
+      }
+    });
+
     return function () {
-      document.documentElement.classList.remove("stage-motion");
+      ScrollTrigger.removeEventListener("refreshInit", onRefresh);
+      document.documentElement.classList.remove("fan-motion");
     };
   });
   }
