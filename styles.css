@@ -305,7 +305,7 @@ img { max-width: 100%; height: auto; }
 body:has(#site-nav.is-open) .book-bar { display: none; }
 
 .band { padding: 5.25rem 0; }
-.hero { padding-top: 2.5rem; padding-bottom: 5rem; }
+.hero { padding-top: 2.5rem; padding-bottom: 0; }
 
 .band-ink {
   background: var(--forest);
@@ -653,32 +653,34 @@ blockquote {
 
 .hero { position: relative; }
 
-.hero-cutout {
-  position: relative;
-  margin: 1.5rem auto 0;
-  width: min(100%, 520px);
-}
-
-.hero-cutout::before {
+.hero::before {
   content: "";
   position: absolute;
   z-index: 0;
-  left: 8%;
-  right: -4%;
-  top: 6%;
-  bottom: 4%;
-  background: radial-gradient(ellipse at 68% 42%, rgba(212, 178, 106, 0.16) 0%, rgba(18, 96, 84, 0.28) 38%, rgba(7, 51, 44, 0) 70%);
+  left: 22%;
+  right: 6%;
+  top: 14%;
+  bottom: 16%;
+  background: radial-gradient(ellipse at 62% 48%, rgba(212, 178, 106, 0.16) 0%, rgba(12, 78, 68, 0.2) 26%, rgba(7, 51, 44, 0) 58%);
   pointer-events: none;
 }
 
-.hero-cutout img {
+.hero .wrap { position: relative; z-index: 1; }
+
+.hero-cutout {
   position: relative;
-  z-index: 1;
+  margin: 0.5rem 0 0;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.hero-cutout img {
   display: block;
   width: 100%;
   height: auto;
-  object-fit: contain;
-  object-position: center bottom;
+  background: transparent;
 }
 
 ::selection { background: var(--champagne); color: var(--forest); }
@@ -699,23 +701,23 @@ blockquote {
 
 @media (min-width: 860px) {
   .band { padding: 8.5rem 0; }
-  .hero { padding-top: 3.5rem; padding-bottom: 7.5rem; }
+  .hero { padding-top: 3.5rem; padding-bottom: 0; }
   .split {
     grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.8fr);
     gap: 4.5rem;
     align-items: center;
   }
   .step-split { grid-template-columns: minmax(16rem, 0.78fr) minmax(0, 1.22fr); gap: 4rem; }
-  .hero { padding-bottom: 2.5rem; }
-  .hero .split { align-items: end; }
+  .hero { min-height: 58rem; }
+  .hero .split { align-items: center; min-height: 54rem; }
+  .hero .split > div:first-child { max-width: 34rem; position: relative; z-index: 2; }
   .hero-cutout {
-    width: 112%;
-    max-width: none;
-    margin: 0 0 0 -6%;
-  }
-  .hero-cutout img {
-    width: 100%;
-    height: auto;
+    position: absolute;
+    right: max(0px, calc((100% - var(--max)) / 2 - 0.25rem));
+    bottom: 0;
+    width: clamp(440px, 48vw, 700px);
+    margin: 0;
+    z-index: 1;
   }
   .proof-list { grid-template-columns: repeat(4, 1fr); }
   .grid-2 { grid-template-columns: 1fr 1fr; gap: 4rem 5rem; }
