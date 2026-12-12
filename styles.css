@@ -931,12 +931,6 @@ html.motion #main .argos-method + .band {
   background: radial-gradient(ellipse at center, rgba(212, 178, 106, 0.34), rgba(212, 178, 106, 0.08) 38%, rgba(10, 12, 10, 0) 68%);
 }
 
-.chap-row {
-  display: flex;
-  align-items: flex-end;
-  gap: 1.15rem;
-}
-
 .chap {
   display: flex;
   align-items: baseline;
@@ -993,8 +987,6 @@ html.motion #main .argos-method + .band {
   font-weight: 500;
 }
 .home .hero .btn { margin-top: 1.15rem; }
-.home .hero .chap-row { justify-content: center; margin-top: 1.15rem; }
-.home .hero .chap b { font-size: 2.15rem; }
 
 .home .hero-aside { position: relative; z-index: 4; margin-top: 1.15rem; text-align: left; }
 .home .hero .lead {
@@ -1093,54 +1085,42 @@ html.motion #main .argos-method + .band {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: center;
   min-height: 16rem;
-  padding: 4.5rem 1.5rem 1.6rem;
+  padding: 2.5rem 1.5rem;
   border-radius: 18px;
   color: var(--ivory);
   text-decoration: none;
 }
 .home .door-panel h2 {
-  margin: 0 0 0.9rem;
+  margin: 0 0 1.25rem;
   color: var(--ivory);
-  font-size: clamp(3rem, 12vw, 3.6rem);
+  font-size: clamp(4rem, 19vw, 5.25rem);
   font-weight: 500;
-  line-height: 0.95;
+  line-height: 0.92;
   max-width: none;
-}
-.home .door-n {
-  position: absolute;
-  top: 1.3rem;
-  left: 1.5rem;
-  color: var(--champagne);
-  font-family: "Cormorant Garamond", Palatino, Georgia, serif;
-  font-size: 1.25rem;
-  letter-spacing: 0.12em;
-  font-variant-numeric: lining-nums tabular-nums;
+  text-wrap: balance;
 }
 .home .door-go {
   display: inline-flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 1rem;
+  max-width: 100%;
   color: var(--champagne);
-  font-size: 0.75rem;
+  font-size: 0.84rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 .home .door-go::after {
   content: "";
-  width: 2.6rem;
-  height: 1px;
+  flex: 0 1 4.25rem;
+  width: 4.25rem;
+  height: 2px;
   background: var(--champagne);
 }
-.home .door-panel:hover .door-go::after { width: 3.4rem; }
-.home .doors-chap {
-  position: relative;
-  z-index: 2;
-  justify-content: space-between;
-  margin-top: 0.5rem;
-}
+.home .door-panel:hover .door-go::after { width: 5.5rem; }
 
 .home .argos-method { padding: 0; background: var(--carbon); }
 .home .argos-intro {
@@ -1332,7 +1312,6 @@ html.motion #main .argos-method + .band {
   .home .hero .eyebrow,
   .home .hero h1,
   .home .hero .btn,
-  .home .hero .chap-row,
   .home .hero-aside {
     position: relative;
     z-index: 4;
@@ -1340,8 +1319,7 @@ html.motion #main .argos-method + .band {
   .home .hero .eyebrow { order: 1; }
   .home .hero h1 { order: 2; }
   .home .hero .btn { order: 3; align-self: center; }
-  .home .hero .chap-row { order: 4; width: 100%; }
-  .home .hero-cutout { order: 5; }
+  .home .hero-cutout { order: 4; }
   .home .stat-row { order: 6; }
   .home .hero-aside { order: 7; margin-top: 3.25rem; }
 }
@@ -1372,26 +1350,24 @@ html.motion #main .argos-method + .band {
   .home .hero-top {
     position: absolute;
     z-index: 4;
-    left: max(3.5rem, calc((100% - 72rem) / 2));
-    top: 16%;
-    width: min(34rem, 42vw);
+    left: max(2.25rem, 3.5vw);
+    top: 14%;
+    width: min(46rem, 48vw);
     text-align: left;
   }
   .home .hero h1 { font-size: clamp(3.6rem, 5.2vw, 4.85rem); }
   .home .hero .btn { margin-top: 1.6rem; }
-  .home .hero .chap-row { justify-content: flex-start; margin-top: 1.7rem; }
-  .home .hero .chap b { font-size: 3.25rem; }
-  .home .hero-aside { margin-top: 1.15rem; max-width: 32rem; }
+  .home .hero-aside { margin-top: 1.15rem; max-width: none; }
   .home .hero .lead { font-size: 1.05rem; }
 
   .home .hero-cutout {
     position: absolute;
-    left: 54%;
+    left: 38%;
     right: auto;
-    bottom: 6.5rem;
+    bottom: 5.25rem;
     z-index: 2;
     width: auto;
-    height: min(66vh, 620px);
+    height: min(86vh, 860px);
     margin: 0;
     display: block;
     overflow: visible;
@@ -1459,19 +1435,21 @@ html.motion #main .argos-method + .band {
   .home .door-panel {
     min-height: 32rem;
     justify-content: center;
-    padding: 4.5rem 3.4rem 3rem;
+    padding: 4rem 3rem;
     border-radius: 26px;
   }
-  .home .door-panel h2 { font-size: clamp(4.2rem, 6vw, 6rem); margin-bottom: 1.4rem; }
-  .home .door-n { top: 2.4rem; left: 3.4rem; font-size: 1.4rem; }
-  .home .door-go::after { width: 3.5rem; }
-  .home .doors-chap {
-    position: absolute;
-    left: max(3.5rem, calc((100% - 72rem) / 2));
-    right: max(3.5rem, calc((100% - 72rem) / 2));
-    bottom: 2rem;
-    margin: 0;
+  .home .door-panel h2 {
+    font-size: clamp(4.5rem, calc(13.8vw - 3rem), 8.15rem);
+    margin-bottom: 2rem;
+    white-space: nowrap;
   }
+  .home .door-go {
+    font-size: clamp(0.9rem, calc(2.4vw - 0.55rem), 1.25rem);
+    letter-spacing: 0.18em;
+    gap: 1.25rem;
+  }
+  .home .door-go::after { width: 6.5rem; height: 2px; }
+  .home .door-panel:hover .door-go::after { width: 8rem; }
 
   .home .argos-intro { padding: 7rem 0 5.5rem; }
 }
