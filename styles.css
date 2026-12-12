@@ -1,9 +1,11 @@
 :root {
   --forest: #07332c;
   --ink: #10211c;
-  --bone: #e8e6df;
-  --sand: #cdd5c6;
-  --paper: #f7f5f0;
+  --bone: #f3ece4;
+  --sand: #e4dcd2;
+  --paper: #ffffff;
+  --copper: #b8643a;
+  --copper-ink: #9a4e2a;
   --stone: #485b46;
   --mist: #cdd5c6;
   --brass: #764a15;
@@ -329,7 +331,7 @@ body:has(#site-nav.is-open) .book-bar { display: none; }
 
 .eyebrow {
   margin-bottom: 1.15rem;
-  color: var(--brass);
+  color: var(--copper-ink);
   font-family: Manrope, sans-serif;
   font-size: 0.72rem;
   font-weight: 600;
@@ -588,15 +590,36 @@ blockquote {
 
 .footer-copy { margin-top: 1.5rem; font-size: 0.95rem; }
 
-.proof { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+.proof {
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+  border-top: 1px solid var(--copper);
+}
 
 .proof-list {
   list-style: none;
   display: grid;
-  gap: 2rem 1.5rem;
+  gap: 1rem;
   margin: 0;
   padding: 0;
 }
+
+.proof-list li,
+.steps li,
+.formats li,
+.form {
+  background: var(--paper);
+  border: 1px solid rgba(16, 33, 28, 0.08);
+  border-radius: 5px;
+}
+
+.proof-list li { padding: 1.2rem 1.1rem 1.15rem; }
+
+.steps li { padding: 1.1rem 1.15rem 1.15rem 0.85rem; }
+
+.formats li { padding: 1.15rem 1rem 1.2rem; }
+
+.form { padding: 1.5rem 1.35rem 1.4rem; }
 
 .proof-num {
   display: block;
@@ -605,14 +628,14 @@ blockquote {
   font-size: clamp(2.8rem, 4vw, 3.75rem);
   line-height: 0.9;
   letter-spacing: -0.03em;
-  color: var(--champagne);
+  color: var(--copper);
 }
 
 .proof-label {
   display: block;
   margin-top: 0.45rem;
   max-width: 14rem;
-  color: var(--mist);
+  color: var(--stone);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -621,24 +644,41 @@ blockquote {
 }
 
 .proof-note {
-  margin-top: 2rem;
+  margin-top: 1.5rem;
   max-width: 46rem;
-  color: var(--mist);
+  color: var(--stone);
   font-size: 1rem;
   line-height: 1.6;
 }
 
-.hero { position: relative; overflow: hidden; }
+.hero { position: relative; }
 
-.hero-cutout { margin: 1.75rem auto 0; width: min(92%, 420px); }
+.hero-cutout {
+  position: relative;
+  margin: 1.5rem auto 0;
+  width: min(100%, 520px);
+}
+
+.hero-cutout::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 8%;
+  right: -4%;
+  top: 6%;
+  bottom: 4%;
+  background: radial-gradient(ellipse at 68% 42%, rgba(212, 178, 106, 0.16) 0%, rgba(18, 96, 84, 0.28) 38%, rgba(7, 51, 44, 0) 70%);
+  pointer-events: none;
+}
 
 .hero-cutout img {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
-  height: 18rem;
-  object-fit: cover;
-  object-position: center 10%;
-  margin-bottom: -1rem;
+  height: auto;
+  object-fit: contain;
+  object-position: center bottom;
 }
 
 ::selection { background: var(--champagne); color: var(--forest); }
@@ -666,20 +706,16 @@ blockquote {
     align-items: center;
   }
   .step-split { grid-template-columns: minmax(16rem, 0.78fr) minmax(0, 1.22fr); gap: 4rem; }
-  .hero { padding-bottom: 0; }
-  .hero .split { align-items: stretch; min-height: 40rem; }
+  .hero { padding-bottom: 2.5rem; }
+  .hero .split { align-items: end; }
   .hero-cutout {
-    width: 100%;
-    height: auto;
-    min-height: 40rem;
-    margin: 0;
+    width: 112%;
+    max-width: none;
+    margin: 0 0 0 -6%;
   }
   .hero-cutout img {
     width: 100%;
-    height: 100%;
-    margin: 0;
-    object-fit: cover;
-    object-position: center 8%;
+    height: auto;
   }
   .proof-list { grid-template-columns: repeat(4, 1fr); }
   .grid-2 { grid-template-columns: 1fr 1fr; gap: 4rem 5rem; }
