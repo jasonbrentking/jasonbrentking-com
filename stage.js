@@ -28,7 +28,7 @@
         var tilt = i === best ? 0 : (i < best ? -2 : 2);
         card.style.transform = "rotate(" + tilt + "deg)";
       });
-      if (label) label.textContent = String(best + 1).padStart(2, "0");
+      if (label) label.textContent = "ARGOS".charAt(best);
       ticks.forEach(function (tick, n) {
         tick.classList.toggle("is-on", n === best);
       });
@@ -147,7 +147,7 @@
           active = i;
         }
       });
-      if (label) label.textContent = String(active + 1).padStart(2, "0");
+      if (label) label.textContent = "ARGOS".charAt(active);
       ticks.forEach(function (tick, n) {
         tick.classList.toggle("is-on", n === active);
       });

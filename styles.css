@@ -1213,14 +1213,20 @@ html.motion #main .argos-method + .band {
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(212, 178, 106, 0.75), transparent);
 }
-.home .fan-num {
+.home .fan-word {
   position: relative;
+  display: block;
+  white-space: nowrap;
   font-family: "Cormorant Garamond", Palatino, Georgia, serif;
   font-weight: 500;
-  font-size: clamp(3.4rem, 12vw, 4.4rem);
-  line-height: 0.9;
+  font-size: clamp(1.65rem, 4.6vw, 2.15rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ivory);
+}
+.home .fan-initial {
   color: var(--champagne);
-  font-variant-numeric: lining-nums tabular-nums;
+  font-size: 1.42em;
 }
 .home .fan-rule {
   position: relative;
@@ -1482,9 +1488,8 @@ html.fan-motion .home .fan-card {
   }
 }
 html.fan-motion .home .fan-card::after { opacity: calc(1 - var(--d, 0) * 0.8); }
-html.fan-motion .home .fan-num {
-  font-size: 5.25rem;
-  opacity: calc(1 - var(--d, 0) * 0.35);
+html.fan-motion .home .fan-word {
+  font-size: 1.7rem;
 }
 html.fan-motion .home .fan-rule { margin: 1.4rem 0 0; }
 html.fan-motion .home .fan-card h3 { font-size: 2.5rem; }
