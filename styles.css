@@ -607,6 +607,33 @@ blockquote {
   margin-top: 1.35rem;
 }
 
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 1.15rem;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--ivory);
+}
+
+.footer-social a:hover,
+.footer-social a:focus-visible { color: var(--champagne); }
+
+.footer-social svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
 .footer-copy { margin-top: 1.5rem; font-size: 0.95rem; }
 
 .proof {
