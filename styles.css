@@ -977,7 +977,7 @@ html.motion #main .argos-method + .band {
 .home .hero-top { position: relative; z-index: 4; text-align: center; }
 .home .hero .eyebrow { margin-bottom: 0.7rem; color: var(--champagne); }
 .home .hero h1 {
-  font-size: clamp(1.45rem, 7.4vw, 3.2rem);
+  font-size: clamp(1.7rem, 8.2vw, 2.8rem);
   line-height: 0.98;
   font-weight: 500;
   color: var(--ivory);
@@ -996,14 +996,14 @@ html.motion #main .argos-method + .band {
 .home .hero .lead {
   margin-top: 0;
   color: var(--mist);
-  font-size: 0.98rem;
-  line-height: 1.5;
+  font-size: 1.125rem;
+  line-height: 1.6;
 }
 .home .hero .proof-note {
-  margin-top: 0.7rem;
+  margin-top: 0.85rem;
   color: var(--mist);
-  font-size: 0.92rem;
-  line-height: 1.5;
+  font-size: 1rem;
+  line-height: 1.55;
 }
 
 .home .hero-cutout {
@@ -1433,10 +1433,20 @@ html.motion .home .pillar-grid li:nth-child(5).is-in { transition-delay: 400ms; 
     width: min(46rem, 48vw);
     text-align: left;
   }
-  .home .hero h1 { font-size: clamp(2rem, 3.85vw, 3.55rem); }
-  .home .hero .btn { margin-top: 1.6rem; }
-  .home .hero-aside { margin-top: 1.15rem; max-width: none; }
-  .home .hero .lead { font-size: 1.05rem; }
+  .home .hero h1 { font-size: clamp(2.75rem, 5.78vw, 5.2rem); }
+  .home .hero .btn { margin-top: 1.75rem; }
+  .home .hero-aside { margin-top: 1.35rem; max-width: none; }
+  .home .hero .lead {
+    max-width: min(36rem, 42vw);
+    font-size: clamp(1.15rem, 1.46vw, 1.3125rem);
+    line-height: 1.6;
+  }
+  .home .hero .proof-note {
+    max-width: min(36rem, 42vw);
+    margin-top: 1rem;
+    font-size: clamp(1rem, 1.15vw, 1.0625rem);
+    line-height: 1.55;
+  }
 
   .home .hero-cutout {
     position: absolute;
@@ -1445,7 +1455,7 @@ html.motion .home .pillar-grid li:nth-child(5).is-in { transition-delay: 400ms; 
     bottom: 5.25rem;
     z-index: 2;
     width: auto;
-    height: min(86vh, 860px);
+    height: min(calc(100vh - 14rem), 880px);
     margin: 0;
     display: block;
     overflow: visible;
