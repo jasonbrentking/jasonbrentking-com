@@ -41,4 +41,18 @@
   }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
 
   bands.forEach(function (band) { watcher.observe(band); });
+
+  var pillarGrid = document.querySelector(".pillar-grid");
+  if (pillarGrid) {
+    var pillarWatch = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        pillarGrid.querySelectorAll("li").forEach(function (item) {
+          item.classList.add("is-in");
+        });
+        pillarWatch.unobserve(pillarGrid);
+      });
+    }, { threshold: 0.28 });
+    pillarWatch.observe(pillarGrid);
+  }
 })();

@@ -806,7 +806,9 @@ html.motion main .band + .band.is-in {
 
 @media (prefers-reduced-motion: reduce) {
   html.motion main .band + .band,
-  html.motion main .band + .band.is-in {
+  html.motion main .band + .band.is-in,
+  html.motion .home .pillar-grid li,
+  html.motion .home .pillar-grid li.is-in {
     opacity: 1;
     transform: none;
     transition: none;
@@ -826,6 +828,7 @@ html.motion main .band + .band.is-in {
 }
 
 html.motion #main .doors-stage,
+html.motion #main .pillars,
 html.motion #main .argos-method,
 html.motion #main .argos-method + .band {
   opacity: 1;
@@ -974,17 +977,18 @@ html.motion #main .argos-method + .band {
 .home .hero-top { position: relative; z-index: 4; text-align: center; }
 .home .hero .eyebrow { margin-bottom: 0.7rem; color: var(--champagne); }
 .home .hero h1 {
-  font-size: clamp(2.7rem, 11vw, 3.35rem);
+  font-size: clamp(1.45rem, 7.4vw, 3.2rem);
   line-height: 0.98;
   font-weight: 500;
   color: var(--ivory);
   max-width: none;
 }
-.home .hero h1 em {
+.home .hero h1 .hero-line {
   display: block;
-  color: var(--champagne);
-  font-style: italic;
+  color: var(--ivory);
+  font-style: normal;
   font-weight: 500;
+  white-space: nowrap;
 }
 .home .hero .btn { margin-top: 1.15rem; }
 
@@ -1093,13 +1097,23 @@ html.motion #main .argos-method + .band {
   text-decoration: none;
 }
 .home .door-panel h2 {
-  margin: 0 0 1.25rem;
+  margin: 0 0 1rem;
   color: var(--ivory);
-  font-size: clamp(4rem, 19vw, 5.25rem);
+  font-size: clamp(3.25rem, 14vw, 4.25rem);
   font-weight: 500;
   line-height: 0.92;
   max-width: none;
-  text-wrap: balance;
+  white-space: nowrap;
+}
+.home .door-panel p {
+  margin: 0 0 1.25rem;
+  color: var(--mist);
+  font-family: Manrope, "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-transform: none;
 }
 .home .door-go {
   display: inline-flex;
@@ -1121,6 +1135,67 @@ html.motion #main .argos-method + .band {
   background: var(--champagne);
 }
 .home .door-panel:hover .door-go::after { width: 5.5rem; }
+
+.home .pillars { background: var(--bone); color: var(--ink); }
+.home .pillars h2 { margin-bottom: 0; }
+.home .pillar-grid {
+  list-style: none;
+  padding: 0;
+  margin: 2.5rem 0 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+.home .pillar-grid li {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  aspect-ratio: 1;
+  padding: 1.25rem;
+  background: var(--paper);
+  border-radius: 0;
+  border-top: 2px solid var(--champagne);
+}
+.home .pillar-grid h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.55rem, 2vw, 1.85rem);
+  line-height: 1.05;
+}
+.home .pillar-grid p {
+  margin: 0;
+  color: var(--stone);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+@media (min-width: 700px) {
+  .home .pillar-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1100px) {
+  .home .pillar-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .home .pillar-grid li {
+    aspect-ratio: 1;
+    min-height: 0;
+    grid-column: auto;
+  }
+}
+html.motion .home .pillar-grid li {
+  opacity: 0;
+  transform: translateY(20px);
+}
+html.motion .home .pillar-grid li.is-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+html.motion .home .pillar-grid li:nth-child(2).is-in { transition-delay: 100ms; }
+html.motion .home .pillar-grid li:nth-child(3).is-in { transition-delay: 200ms; }
+html.motion .home .pillar-grid li:nth-child(4).is-in { transition-delay: 300ms; }
+html.motion .home .pillar-grid li:nth-child(5).is-in { transition-delay: 400ms; }
 
 .home .argos-method { padding: 0; background: var(--carbon); }
 .home .argos-intro {
@@ -1355,7 +1430,7 @@ html.motion #main .argos-method + .band {
     width: min(46rem, 48vw);
     text-align: left;
   }
-  .home .hero h1 { font-size: clamp(3.6rem, 5.2vw, 4.85rem); }
+  .home .hero h1 { font-size: clamp(2rem, 3.85vw, 3.55rem); }
   .home .hero .btn { margin-top: 1.6rem; }
   .home .hero-aside { margin-top: 1.15rem; max-width: none; }
   .home .hero .lead { font-size: 1.05rem; }
@@ -1427,31 +1502,40 @@ html.motion #main .argos-method + .band {
     padding: 7rem 3.5rem 5.5rem;
   }
   .home .door-grid {
-    width: min(72rem, 100%);
+    width: min(76rem, 100%);
     margin-inline: auto;
-    grid-template-columns: 1fr 1fr;
-    gap: 2.4rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
   }
   .home .door-panel {
-    min-height: 32rem;
+    min-width: 0;
+    min-height: 24rem;
     justify-content: center;
-    padding: 4rem 3rem;
+    padding: 2.5rem 1.5rem;
     border-radius: 26px;
   }
   .home .door-panel h2 {
-    font-size: clamp(4.5rem, calc(13.8vw - 3rem), 8.15rem);
-    margin-bottom: 2rem;
+    font-size: clamp(2.6rem, calc(8.1vw - 1.5rem), 4.75rem);
+    margin-bottom: 1rem;
     white-space: nowrap;
   }
+  .home .door-panel p { font-size: 0.95rem; }
+  .home .door-panel .door-line { white-space: normal; }
   .home .door-go {
-    font-size: clamp(0.9rem, calc(2.4vw - 0.55rem), 1.25rem);
-    letter-spacing: 0.18em;
-    gap: 1.25rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    gap: 0.65rem;
   }
-  .home .door-go::after { width: 6.5rem; height: 2px; }
-  .home .door-panel:hover .door-go::after { width: 8rem; }
+  .home .door-go::after { width: 1.75rem; height: 2px; }
+  .home .door-panel:hover .door-go::after { width: 2.75rem; }
 
   .home .argos-intro { padding: 7rem 0 5.5rem; }
+}
+@media (min-width: 1280px) {
+  .home .door-panel .door-line {
+    white-space: nowrap;
+    font-size: 0.82rem;
+  }
 }
 
 html.fan-motion .home .argos-fan-stage {
