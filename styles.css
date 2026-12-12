@@ -1206,6 +1206,11 @@ html.motion .home .pillar-grid li:nth-child(5).is-in { transition-delay: 400ms; 
   color: var(--ink);
   padding: 5.25rem 0;
 }
+.home .argos-intro h2 {
+  color: var(--ink);
+  font-style: normal;
+  font-weight: 500;
+}
 .home .argos-fan { --spot: 50%; }
 .home .argos-fan,
 .home .argos-fan-stage {
@@ -1230,12 +1235,25 @@ html.motion .home .pillar-grid li:nth-child(5).is-in { transition-delay: 400ms; 
 .home .argos-fan-head .eyebrow { color: var(--champagne); }
 .home .fan-title {
   margin: 0.35rem 0 0;
+  max-width: none;
   font-family: "Cormorant Garamond", Palatino, Georgia, serif;
+  font-style: normal;
   font-weight: 500;
   font-size: clamp(2.4rem, 6vw, 3.4rem);
   line-height: 1.05;
   letter-spacing: -0.03em;
   color: var(--ivory);
+}
+.home .fan-lead {
+  margin: 0.85rem auto 0;
+  max-width: 34rem;
+  color: var(--mist);
+  font-family: Manrope, sans-serif;
+  font-size: 1.05rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
 }
 .home .argos-cards {
   list-style: none;
