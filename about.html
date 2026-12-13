@@ -77,7 +77,12 @@
   </div>
 </header>
 <main id="main">
-  <section class="band band-ink hero">
+  <section class="band band-ink hero about-hero">
+    <div class="about-light" aria-hidden="true">
+      <div class="about-base"></div>
+      <div class="about-glow"></div>
+      <div class="about-vignette"></div>
+    </div>
     <div class="wrap split">
       <div>
         <p class="eyebrow">About</p>
@@ -167,5 +172,19 @@
   <a class="quiet" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1CrRBdF0YxOdHstO61NB76WerbeyZSAh1OleBkisZWG5C24n00kbwwmyjgylpGxF-T-dUht4-D" target="_blank" rel="noopener noreferrer">Book a conversation<span class="sr-only"> (opens in a new tab)</span></a>
 </nav>
 <script src="/nav.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var img = document.querySelector(".about-walk img");
+  var hero = document.querySelector(".about-hero");
+  if (reduce || !img || !hero) return;
+  var tick = function () {
+    var shift = Math.max(-16, Math.min(16, hero.getBoundingClientRect().top * -0.035));
+    img.style.transform = "translate3d(0," + shift.toFixed(1) + "px,0)";
+  };
+  window.addEventListener("scroll", tick, { passive: true });
+  tick();
+})();
+</script>
 </body>
 </html>
