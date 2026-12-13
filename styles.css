@@ -412,6 +412,7 @@ body:has(#site-nav.is-open) .book-bar { display: none; }
   object-fit: cover;
   object-position: center 18%;
 }
+.frame.about-walk img { object-position: center 22%; }
 
 .frame.natural { margin-top: 3.5rem; }
 
