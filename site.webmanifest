@@ -1,0 +1,19 @@
+{
+  "name": "Jason King",
+  "short_name": "Jason King",
+  "icons": [
+    {
+      "src": "/assets/brand/apple-touch-icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/brand/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#1C2420",
+  "background_color": "#F3ECE4",
+  "display": "browser"
+}

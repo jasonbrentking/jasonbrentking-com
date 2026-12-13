@@ -1,15 +1,29 @@
 # jasonbrentking.com
 
-Plain static site (HTML + CSS). No build step.
+Plain static site (HTML, CSS, and a small menu script). No build step.
 
-## Netlify settings
-- **Base directory:** (empty)
-- **Build command:** (empty)
-- **Publish directory:** `.`
+## Pages
 
-These are also set in `netlify.toml`. The contact form uses Netlify Forms (`data-netlify="true"`, form name `contact`); enable form detection in the Netlify dashboard and set notification email under Forms → Settings.
+- Home, About, Speaking, Advisory, Contact
+- `/work` redirects to `/advisory` (301)
+- Insights is not published. `/insights` redirects to `/`
 
-## To do
-- Replace the gray headshot placeholder in `about.html` (`.headshot`) with a real image.
-- Replace the `#book` mailto section in `speaking.html` with a calendar link/embed.
-- Write the three Insights articles.
+## Netlify
+
+- Base directory: (empty)
+- Build command: (empty)
+- Publish directory: `.`
+
+Set in `netlify.toml`. Do not change DNS or email records from this repo.
+
+Forms:
+
+- `contact` on the contact page
+- `routing` on the home page
+
+Both use Netlify Forms with a honeypot field named `bot-field`.
+
+## Open items
+
+- Talk titles on the speaking page are the five existing topics. Final titles are still pending.
+- No essays are published.
