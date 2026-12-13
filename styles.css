@@ -578,6 +578,26 @@ blockquote {
 
 .form .btn { justify-self: start; }
 
+.close-grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+.close-band .form { margin-top: 0; color: var(--ink); }
+.signoff {
+  margin: 2.5rem 0 0;
+  font-family: "Cormorant Garamond", Palatino, Georgia, serif;
+  font-weight: 500;
+  font-style: normal;
+  font-size: clamp(1.85rem, 2.6vw, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--champagne);
+}
+@media (min-width: 860px) {
+  .close-grid { grid-template-columns: 1fr 1fr; gap: 4rem 5rem; }
+}
+
 .notice {
   max-width: 36rem;
   margin: 1.5rem 0 0;

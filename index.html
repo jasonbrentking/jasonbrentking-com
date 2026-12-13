@@ -285,45 +285,44 @@
     </div>
   </section>
 
-  <section class="band band-bone">
-    <div class="wrap">
-      <p class="eyebrow">A note</p>
-      <h2>Not sure where to start?</h2>
-      <p class="lead">Name the door: speaking, revenue systems, or something else. Jason responds personally.</p>
-      <p class="notice" id="sent-note" hidden>Message received. Jason responds personally.</p>
-      <form class="form" name="routing" method="POST" action="/?sent=1" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="routing">
-        <p class="hp"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-        <label for="route-name">Name
-          <input id="route-name" type="text" name="name" required autocomplete="name">
-        </label>
-        <label for="route-email">Email
-          <input id="route-email" type="email" name="email" required autocomplete="email">
-        </label>
-        <label for="route-need">What do you need
-          <select id="route-need" name="need" required>
-            <option value="">Choose one</option>
-            <option>Speaking</option>
-            <option>Advisory</option>
-            <option>Not sure</option>
-          </select>
-        </label>
-        <label for="route-message">Message
-          <textarea id="route-message" name="message" rows="5" required></textarea>
-        </label>
-        <button class="btn" type="submit">Send</button>
-      </form>
-    </div>
-  </section>
-
-  <section class="band band-carbon">
-    <div class="wrap">
-      <p class="eyebrow">Book</p>
-      <h2>Start with the conversation that fits.</h2>
-      <p class="lead">A speaking invitation and a revenue-systems conversation are separate doors. Either one can be booked directly.</p>
-      <div class="ctas">
-        <a class="btn" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1CrRBdF0YxOdHstO61NB76WerbeyZSAh1OleBkisZWG5C24n00kbwwmyjgylpGxF-T-dUht4-D" target="_blank" rel="noopener noreferrer">Book a conversation<span class="sr-only"> (opens in a new tab)</span></a>
+  <section class="band band-carbon close-band">
+    <div class="wrap close-grid">
+      <div>
+        <p class="eyebrow">Book</p>
+        <h2>Start with the conversation that fits.</h2>
+        <p class="lead">Name the door: speaking, revenue systems, or something else. Jason responds personally.</p>
+        <div class="ctas">
+          <a class="btn" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1CrRBdF0YxOdHstO61NB76WerbeyZSAh1OleBkisZWG5C24n00kbwwmyjgylpGxF-T-dUht4-D" target="_blank" rel="noopener noreferrer">Book a conversation<span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
       </div>
+      <div>
+        <p class="notice" id="sent-note" hidden>Message received. Jason responds personally.</p>
+        <form class="form" name="routing" method="POST" action="/?sent=1" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="routing">
+          <p class="hp"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <label for="route-name">Name
+            <input id="route-name" type="text" name="name" required autocomplete="name">
+          </label>
+          <label for="route-email">Email
+            <input id="route-email" type="email" name="email" required autocomplete="email">
+          </label>
+          <label for="route-need">What do you need
+            <select id="route-need" name="need" required>
+              <option value="">Choose one</option>
+              <option>Speaking</option>
+              <option>Advisory</option>
+              <option>Not sure</option>
+            </select>
+          </label>
+          <label for="route-message">Message
+            <textarea id="route-message" name="message" rows="5" required></textarea>
+          </label>
+          <button class="btn" type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="signoff">Let's run with it.</p>
     </div>
   </section>
 </main>
